@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إضافة USDT</title>
+<style>
+body{background:#0b0e11;color:#eaecef;font-family:-apple-system,sans-serif;text-align:center;padding:50px 20px}
+h1{font-size:22px;margin-bottom:8px}
+p{color:#848e9c;font-size:14px;margin-bottom:28px}
+button{font-size:19px;padding:16px 44px;background:#26a17b;color:#fff;border:0;border-radius:10px}
+.note{margin-top:30px;color:#5e6673;font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>Tether USD (USDT)</h1>
+<p>BEP-20 &middot; BNB Smart Chain</p>
+<button onclick="add()">إضافة التوكن إلى ميتاماسك</button>
+<div class="note">افتح الصفحة من متصفح ميتاماسك الداخلي على الجوال، أو من إضافة ميتاماسك على الكمبيوتر.</div>
+<script>
+const IMG = "https://raw.githubusercontent.com/talal055398/assets/master/blockchains/smartchain/assets/0x55D3980096f727221A40e01fb29C01402a3a4939/logo.png";
+const ADDR = "0x55D3980096f727221A40e01fb29C01402a3a4939";
+
+async function add() {
+  const eth = window.ethereum;
+  if (!eth) { alert("افتح الصفحة من متصفح ميتاماسك"); return; }
+
+  try {
+    await eth.request({
+      method: "wallet_addEthereumChain",
+      params: [{
+        chainId: "0x38",
+        chainName: "BNB Smart Chain",
+        nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+        rpcUrls: ["https://bsc-dataseed.binance.org"],
+        blockExplorerUrls: ["https://bscscan.com"]
+      }]
+    });
+  } catch (e) {}
+
+  try {
+    await eth.request({
+      method: "wallet_watchAsset",
+      params: {
+        type: "ERC20",
+        options: { address: ADDR, symbol: "USDT", decimals: 18, image: IMG }
+      }
+    });
+  } catch (e) { alert("تم الإلغاء أو رفض المحفظة"); }
+}
+</script>
+</body>
+</html>
